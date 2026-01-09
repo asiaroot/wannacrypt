@@ -1,0 +1,9 @@
+/ip firewall filter
+add action=drop chain=input comment="Drop WannaCrypt" dst-port=135-139,445,3389,20004,7533,5678,5800-5900 protocol=tcp
+add action=drop chain=input dst-port=135-139,445,3389,20004,7533,5678,5800-5900 protocol=udp
+add action=drop chain=input dst-port=68,70,210,280,488,591,777,1025,65535,56146,43548 protocol=udp
+add action=drop chain=input dst-port=68,70,210,280,488,591,777,1025,65535,56146,43548 protocol=tcp
+add action=drop chain=forward dst-port=135,137-139,445,3389,4495,5800-5900 protocol=udp
+add action=drop chain=forward dst-port=135,137-139,445,3389,4495,5800-5900 port="" protocol=tcp
+add action=drop chain=forward dst-port=68,70,210,280,488,591,777,1025,65535,56146,43548 protocol=tcp
+add action=drop chain=forward dst-port=68,70,210,280,488,591,777,1025,65535,56146,43548 protocol=udp
